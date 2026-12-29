@@ -22,19 +22,32 @@
 <body>
 <main>
 <h1>Swingzy Privacy Policy</h1>
-<p class="date">Last updated: 23 December 2026</p>
+<p class="date">Last updated: 29 December 2026</p>
 
 <p>This policy covers the Android game Swingzy (<code>com.webianks.swingzy</code>), made by Ramankit Singh
 (“we”). It explains what information is used when you play, and why.</p>
 
-<p><strong>In short:</strong> you don’t need an account with us to play, and we don’t run a server that collects your
-information. Your progress stays on your device. Google provides the ads, purchases, global leaderboard and crash reports, and
-handles some information to do so.</p>
+<p><strong>In short:</strong> you don’t need to register or give us your name to play. Your progress is kept on your device and, if
+you are signed in to Google Play Games, also in your Play Games account, so that it is there on a new phone. When you play the daily
+challenge online, your best run of the day is stored under a random ID, so that other players can race it as a “ghost”. Google provides that storage, the ads, purchases, global leaderboard, crash reports and gameplay
+statistics, and handles some information to do so.</p>
 
 <h2>Information kept on your device</h2>
 <p>The game saves your best distances, number of runs, bananas, unlocked animals, sound and vibration settings, and
-whether you removed ads. We don’t receive this information. If backup is turned on in your Android settings, Google may
-include it in your device backup.</p>
+whether you removed ads. The saved file itself is not sent to us; the saved game, daily ghosts and statistics described below are separate. If backup is turned on in your Android settings, Google may
+include it in your device backup. If you allow notifications, your phone creates the daily reminder by itself from this saved file. You can turn it off under Settings.</p>
+
+<h2>Daily ghosts</h2>
+<p>In the daily challenge you can race a see-through “ghost” of another player’s run. To make this possible, the game may send
+your best run of the day to a database we keep with Google Firebase:</p>
+<ul>
+<li>how far you got, and how your character moved during the run;</li>
+<li>the day of the course, and the date after which the run is no longer needed;</li>
+<li>a random ID that Firebase creates for the game on your device. It is not your name, email address, Play Games profile or
+advertising ID.</li>
+</ul>
+<p>Another player’s game can download your run and show it with its distance as “Another player”. The game never shows them your
+ID. Normal runs are not sent; only the daily challenge is.</p>
 
 <h2>Information handled by Google</h2>
 <div class="scroll">
@@ -43,8 +56,10 @@ include it in your device backup.</p>
 <tr><td>Google AdMob (ads)</td><td>IP address, which can be used to estimate your general location; advertising ID and other device
 identifiers; how you interact with the game and its ads; diagnostic and performance information</td><td>Showing and measuring ads, analytics and preventing fraud</td></tr>
 <tr><td>Google consent form</td><td>Your ad privacy choices</td><td>Remembering and respecting your choices, where the law requires it</td></tr>
-<tr><td>Google Play Games (only if you are signed in)</td><td>Your Play Games profile and the distances you reach</td><td>Signing you in and showing the global leaderboard, where other players may see your player name and score</td></tr>
+<tr><td>Google Play Games (only if you are signed in)</td><td>Your Play Games profile, the distances and achievements you reach, and a saved game: your best distances, number of runs, bananas, streak, missions and everything you unlocked, with a random ID for each installation</td><td>Signing you in; showing the global leaderboard, where other players may see your player name and score; bringing your progress to your other devices</td></tr>
 <tr><td>Google Firebase Crashlytics (crash reports)</td><td>If the game crashes: what went wrong, the state of the game at that moment, your device model and Android version. Also a random ID for this installation, and basic information about each play session</td><td>Finding and fixing crashes, and seeing how many players they affect</td></tr>
+<tr><td>Google Analytics for Firebase (gameplay statistics)</td><td>How the game is used: when it is opened, updated or removed; when a run starts and ends, how far and how long it was and how it ended; power-ups caught, missions finished and upgrades bought; taps on the share buttons. Also a random ID for this installation, your device model, Android version and approximate location (such as country)</td><td>Seeing which parts of the game are too hard or not fun, and improving them</td></tr>
+<tr><td>Google Firebase Authentication, Cloud Firestore and App Check (daily ghosts)</td><td>The run and random ID described above; your IP address and basic technical details about the app and device; a check by Google Play that the request comes from the real game</td><td>Storing and sharing daily ghosts, and preventing cheating and abuse</td></tr>
 <tr><td>Google Play Billing (only if you buy something)</td><td>Your purchase of “Remove ads”</td><td>Completing and restoring your purchase. We never see your card or payment details</td></tr>
 </table>
 </div>
@@ -61,14 +76,21 @@ game under Settings, with the privacy button.</li>
 <li><strong>Advertising ID:</strong> you can reset or delete it in your Android settings, under Privacy and then Ads.</li>
 <li><strong>Fewer ads:</strong> buying “Remove ads” stops the ads between runs. Ads you choose to watch for a reward stay
 available, so the ad service still runs.</li>
-<li><strong>Leaderboard:</strong> playing without signing in to Play Games keeps your scores on your device.</li>
+<li><strong>Play Games:</strong> playing without signing in keeps your scores off the global leaderboard and your progress on your
+device only.</li>
+<li><strong>Daily ghosts:</strong> turn off “Race other players” in the game under Settings. The game then stops sending runs and
+deletes the ones you sent, together with the random ID. If you are offline, it does so the next time you open the game with a
+connection.</li>
 </ul>
 
 <h2>Keeping and deleting information</h2>
 <ul>
 <li><strong>On your device:</strong> clear the game’s storage in Android settings, or uninstall the game. A copy in your Google
 backup can be deleted from your Google account.</li>
-<li><strong>Play Games:</strong> you can delete your Swingzy data from your Play Games profile settings.</li>
+<li><strong>Play Games:</strong> you can delete your Swingzy data, including the saved game, from your Play Games profile settings.</li>
+<li><strong>Daily ghosts:</strong> a run is only raced on the day it was played, and we delete it within 30 days. To
+delete your runs and the random ID yourself, turn off “Race other players” under Settings <em>before</em> you uninstall the game:
+afterwards neither you nor we can tell which runs were yours. Firebase keeps the IP addresses it logs for a few weeks.</li>
 <li><strong>Ads, purchases and crash reports:</strong> Google keeps this information according to its own policy.</li>
 <li><strong>Messages to us:</strong> if you email us, we keep the messages only as long as we need them to help you. You can ask
 us to delete them.</li>
@@ -80,7 +102,8 @@ to how it is used, or to complain to your data protection authority. Contact us 
 Google, we may point you to Google’s own tools.</p>
 
 <h2>Security</h2>
-<p>Progress is stored in the game’s private storage on your device. Google’s services encrypt information while it is being
+<p>Progress is stored in the game’s private storage on your device and, if you are signed in, in your Play Games account. Daily ghosts are protected by rules that let each player change only
+their own run. Google’s services encrypt information while it is being
 sent. No method is completely secure, but we keep the information involved to a minimum.</p>
 
 <h2>Children</h2>
