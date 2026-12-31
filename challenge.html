@@ -2,33 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a2a1c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swingzy">
 <meta property="og:title" content="A friend challenges you in Swingzy!">
 <meta property="og:description" content="Play the same course and get further.">
+<meta property="og:image" content="https://webianks.github.io/swingzy-privacy/challenge/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Swingzy challenge</title>
+<link rel="icon" type="image/webp" href="challenge/monkey.webp">
+<!-- The pictures are the game's own drawings (Creatures.kt, GameCanvas.kt), the colours those of GameUi.kt. -->
 <style>
-  html, body { height: 100%; margin: 0; }
-  body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; text-align: center;
-    color: #fff6e0; background: linear-gradient(#2f7d4f, #10261a); }
-  main { padding: 24px; max-width: 420px; }
-  .monkey { font-size: 72px; line-height: 1; }
-  h1 { font-size: 26px; margin: 16px 0 4px; }
-  .meters { font-size: 60px; font-weight: 900; color: #ffd54f; min-height: 72px; }
-  a.play { display: block; margin: 24px 0 16px; padding: 18px; border-radius: 18px; font-size: 24px; font-weight: 800;
-    color: #3e2723; background: #ffc107; text-decoration: none; }
-  small, small a { color: #cfe3d4; }
+  :root { --ink: #2b1a0e; --cream: #fff6e0; --banana: #ffd54f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; font-family: Roboto, "Arial Black", system-ui, sans-serif; font-weight: 900;
+    color: #fff; background: #0a2a1c url(challenge/jungle.webp) 42% top / cover no-repeat fixed; }
+  body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.4)); }
+
+  main { position: relative; min-height: 100vh; min-height: 100svh; display: grid; justify-items: center; align-content: center;
+    padding: 0 18px max(22px, env(safe-area-inset-bottom)); overflow: hidden; }
+
+  /* The monkey and its rope turn together around a branch above the screen. */
+  .swing { width: min(62vw, 34vh, 330px); transform-origin: 50% -46vh; animation: swing 2.6s ease-in-out infinite alternate; }
+  .rope { position: absolute; left: 50%; bottom: 88%; width: 11px; height: 120vh; margin-left: -5px; border: 2.5px solid var(--ink); border-radius: 6px;
+    background: repeating-linear-gradient(-35deg, #d2a567 0 7px, #a8743c 7px 12px); }
+  .monkey { position: relative; aspect-ratio: 660 / 640; }
+  .monkey img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 10px 10px rgba(0,0,0,.3)); }
+  .monkey .blink { opacity: 0; animation: blink 3.7s step-end infinite; }
+
+  /* Lettering with an ink outline behind it, as in the game. */
+  .ink { position: relative; display: inline-block; z-index: 0; }
+  .ink::before { content: attr(data-text); position: absolute; inset: 0; z-index: -1; -webkit-text-stroke: .19em var(--ink); color: var(--ink);
+    text-shadow: 0 .07em 0 var(--ink); stroke-linejoin: round; paint-order: stroke; }
+  .logo { font-size: clamp(46px, 15vw, 88px); line-height: 1; letter-spacing: .03em; margin: -6px 0 24px; animation: tilt 1.9s ease-in-out infinite alternate; }
+  .logo .fill { background: linear-gradient(#fff59d, #ffd54f 50%, #ff9800); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .panel { position: relative; width: min(100%, 440px); padding: 0 24px 24px; text-align: center; border: 4px solid var(--ink); border-radius: 24px;
+    background: repeating-linear-gradient(transparent 0 52px, rgba(70,35,8,.22) 52px 54px), linear-gradient(#c98b4f, #8d5524);
+    box-shadow: inset 0 0 0 3px #e8b77a, 0 16px 30px rgba(0,0,0,.45); animation: pop .55s cubic-bezier(.3,1.7,.5,1) both; }
+  .panel i { position: absolute; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: #e9dccb; }
+  .panel i:nth-of-type(1) { top: 11px; left: 11px; } .panel i:nth-of-type(2) { top: 11px; right: 11px; }
+  .panel i:nth-of-type(3) { bottom: 11px; left: 11px; } .panel i:nth-of-type(4) { bottom: 11px; right: 11px; }
+
+  /* Hangs over the edge, but a second line pushes the rest down. */
+  h1 { position: relative; z-index: 1; width: fit-content; max-width: 100%; margin: -26px auto 12px; padding: 9px 20px 11px;
+    font-size: clamp(17px, 5vw, 23px); line-height: 1.15; border: 4px solid var(--ink); border-radius: 12px; background: linear-gradient(#ff8a80, #e53935); }
+  .ribbon { position: absolute; z-index: 0; top: -9px; left: -13px; right: -13px; height: 40px; background: var(--ink);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%); }
+  .ribbon::after { content: ""; position: absolute; inset: 4px 9px; background: #8e1f1a; clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%, 11px 50%); }
+
+  .meters { font-size: clamp(60px, 19vw, 86px); line-height: 1.1; color: var(--banana); }
+  .meters:has(.ink:empty) { display: none; }
+  [dir=rtl] .meters { line-height: 1.5; } /* Arabic letters hang lower */
+  .text { margin: 4px 0 20px; font-size: 18px; line-height: 1.3; color: var(--cream); text-shadow: 0 2px 0 var(--ink), 0 0 4px var(--ink); }
+
+  .play { display: block; padding: 15px 20px 17px; font-size: 31px; line-height: 1.15; letter-spacing: .03em; color: #fff; text-decoration: none; text-transform: uppercase;
+    border: 4px solid var(--ink); border-radius: 20px; background: linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.12)) 50% 5px / calc(100% - 18px) 34% no-repeat, linear-gradient(#ffe57f, #ffb300);
+    box-shadow: 0 8px 0 #b86e00, 0 8px 0 4px var(--ink); margin: 0 4px 14px; animation: pulse .7s ease-in-out infinite alternate; }
+  .play:active { transform: translateY(6px); box-shadow: 0 2px 0 #b86e00, 0 2px 0 4px var(--ink); animation: none; }
+  .play:focus-visible { outline: 4px solid #fff; outline-offset: 12px; }
+  .note { margin-top: 24px; font-size: 13px; font-weight: 700; color: var(--cream); text-shadow: 0 1px 2px var(--ink); }
+
+  .leaf { position: fixed; top: -30px; width: 17px; height: 9px; border-radius: 100% 0; background: #8bc34a; opacity: .85; animation: fall 9s linear infinite; }
+
+  /* Beside each other where the screen is wide, or too low for one below the other. */
+  @media (min-width: 860px), (orientation: landscape) and (max-height: 560px) {
+    main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 20px; max-width: 1080px; margin: 0 auto; }
+    .swing { grid-row: 1 / span 2; width: min(38vw, 66vh, 430px); }
+    .logo { align-self: end; font-size: clamp(38px, 7.4vw, 92px); }
+    .panel { align-self: start; }
+  }
+  @media (orientation: landscape) and (max-height: 560px) {
+    .logo { margin: 8px 0 24px; font-size: 42px; } h1 { font-size: 16px; margin-bottom: 4px; padding: 6px 14px 8px; } .panel { padding: 0 22px 14px; } .meters { font-size: 46px; } .text { margin-bottom: 10px; font-size: 15px; }
+    .play { font-size: 24px; padding: 8px 18px 10px; } .note { margin-top: 18px; }
+  }
+
+  @keyframes swing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+  @keyframes blink { 0% { opacity: 0; } 95.5% { opacity: 1; } 99.5% { opacity: 0; } }
+  @keyframes tilt { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+  @keyframes pulse { to { transform: scale(1.035); } }
+  @keyframes pop { from { transform: scale(.75); opacity: 0; } }
+  @keyframes fall { to { transform: translate(-90px, 110vh) rotate(620deg); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } .leaf { display: none; } }
 </style>
 </head>
 <body>
+<span class="leaf" style="left:18%"></span><span class="leaf" style="left:52%;animation-delay:-3.5s;animation-duration:11s;background:#aed581"></span>
+<span class="leaf" style="left:86%;animation-delay:-6s;animation-duration:8s;background:#558b2f"></span>
 <main>
-  <div class="monkey">🐒</div>
-  <h1 id="title">A friend challenges you!</h1>
-  <div class="meters" id="meters"></div>
-  <div id="text">Play the same course and get further.</div>
-  <a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.webianks.swingzy">Play</a>
-  <small id="note">Swingzy is a free game for Android.</small>
+  <div class="swing" aria-hidden="true">
+    <div class="monkey">
+      <div class="rope"></div>
+      <img src="challenge/monkey.webp" alt=""><img class="blink" src="challenge/monkey-blink.webp" alt="">
+    </div>
+  </div>
+  <div class="logo" dir="ltr"><span class="ink" data-text="SWINGZY"><span class="fill">SWINGZY</span></span></div>
+  <section class="panel">
+    <div class="ribbon"></div>
+    <h1><span class="ink" id="title" data-text="A friend challenges you!">A friend challenges you!</span></h1>
+    <i></i><i></i><i></i><i></i>
+    <div class="meters"><span class="ink" id="meters"></span></div>
+    <div class="text" id="text">Play the same course and get further.</div>
+    <a class="play" id="link" href="https://play.google.com/store/apps/details?id=com.webianks.swingzy"><span class="ink" id="play" data-text="Play">Play</span></a>
+    <div class="note" id="note">Swingzy is a free game for Android.</div>
+  </section>
 </main>
 <!-- This page keeps and sends nothing: it only reads the challenge from its own address. -->
 <script>
@@ -42,21 +125,27 @@
     id: ["Seorang teman menantangmu!", "Mainkan lintasan yang sama dan melaju lebih jauh.", "Main", "Swingzy adalah game gratis untuk Android.", "m"],
     pt: ["Um amigo desafia você!", "Jogue o mesmo percurso e vá mais longe.", "Jogar", "Swingzy é um jogo grátis para Android.", "m"]
   };
+  // The outline is a copy of the text, so both change together.
+  function say(id, text) {
+    var e = document.getElementById(id);
+    e.textContent = text;
+    e.setAttribute("data-text", text);
+  }
   var language = (navigator.language || "en").slice(0, 2).toLowerCase();
   if (language === "in") language = "id";
   var w = words[language];
   if (w) {
     document.documentElement.lang = language;
     if (language === "ar" || language === "fa") document.documentElement.dir = "rtl";
-    ["title", "text", "play", "note"].forEach(function (id, i) { document.getElementById(id).textContent = w[i]; });
+    ["title", "text", "play", "note"].forEach(function (id, i) { say(id, w[i]); });
   }
   // The same shape the game accepts (Challenge.kt); anything else leaves the plain link to Google Play.
   var match = /[?&]challenge=(\d{1,4}-[0-9a-z]{1,12}-[0-5]-(\d{1,6}))(?:$|[&#])/.exec(location.search);
   if (match) {
     var store = "https://play.google.com/store/apps/details?id=com.webianks.swingzy&referrer=" + encodeURIComponent("challenge=" + match[1]);
-    document.getElementById("meters").textContent = match[2] + " " + (w ? w[4] : "m");
+    say("meters", match[2] + " " + (w ? w[4] : "m"));
     // Android opens the game, or Google Play if it isn't installed. Play hands the challenge to the game after the install.
-    document.getElementById("play").href = /Android/i.test(navigator.userAgent)
+    document.getElementById("link").href = /Android/i.test(navigator.userAgent)
       ? "intent://challenge?challenge=" + match[1] + "#Intent;scheme=swingzy;package=com.webianks.swingzy;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
       : store;
   }
