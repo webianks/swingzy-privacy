@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="A friend challenges you in Swingzy!">
+<meta property="og:description" content="Play the same course and get further.">
+<title>Swingzy challenge</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; text-align: center;
+    color: #fff6e0; background: linear-gradient(#2f7d4f, #10261a); }
+  main { padding: 24px; max-width: 420px; }
+  .monkey { font-size: 72px; line-height: 1; }
+  h1 { font-size: 26px; margin: 16px 0 4px; }
+  .meters { font-size: 60px; font-weight: 900; color: #ffd54f; min-height: 72px; }
+  a.play { display: block; margin: 24px 0 16px; padding: 18px; border-radius: 18px; font-size: 24px; font-weight: 800;
+    color: #3e2723; background: #ffc107; text-decoration: none; }
+  small, small a { color: #cfe3d4; }
+</style>
+</head>
+<body>
+<main>
+  <div class="monkey">🐒</div>
+  <h1 id="title">A friend challenges you!</h1>
+  <div class="meters" id="meters"></div>
+  <div id="text">Play the same course and get further.</div>
+  <a class="play" id="play" href="https://play.google.com/store/apps/details?id=com.webianks.swingzy">Play</a>
+  <small id="note">Swingzy is a free game for Android.</small>
+</main>
+<!-- This page keeps and sends nothing: it only reads the challenge from its own address. -->
+<script>
+  var words = {
+    ar: ["صديق يتحداك!", "العب المسار نفسه وحاول الوصول أبعد.", "العب", "Swingzy لعبة مجانية لنظام Android.", "م"],
+    de: ["Ein Freund fordert dich heraus!", "Spiel dieselbe Strecke und komm weiter.", "Spielen", "Swingzy ist ein kostenloses Spiel für Android.", "m"],
+    es: ["¡Un amigo te desafía!", "Juega el mismo recorrido y llega más lejos.", "Jugar", "Swingzy es un juego gratis para Android.", "m"],
+    fa: ["یک دوست تو را به چالش کشیده!", "همین مسیر را بازی کن و دورتر برو.", "بازی", "Swingzy یک بازی رایگان برای Android است.", "متر"],
+    fr: ["Un ami te défie !", "Joue le même parcours et va plus loin.", "Jouer", "Swingzy est un jeu gratuit pour Android.", "m"],
+    hi: ["एक दोस्त ने आपको चुनौती दी है!", "यही कोर्स खेलें और आगे जाएँ।", "खेलें", "Swingzy Android के लिए एक मुफ़्त गेम है।", "मी"],
+    id: ["Seorang teman menantangmu!", "Mainkan lintasan yang sama dan melaju lebih jauh.", "Main", "Swingzy adalah game gratis untuk Android.", "m"],
+    pt: ["Um amigo desafia você!", "Jogue o mesmo percurso e vá mais longe.", "Jogar", "Swingzy é um jogo grátis para Android.", "m"]
+  };
+  var language = (navigator.language || "en").slice(0, 2).toLowerCase();
+  if (language === "in") language = "id";
+  var w = words[language];
+  if (w) {
+    document.documentElement.lang = language;
+    if (language === "ar" || language === "fa") document.documentElement.dir = "rtl";
+    ["title", "text", "play", "note"].forEach(function (id, i) { document.getElementById(id).textContent = w[i]; });
+  }
+  // The same shape the game accepts (Challenge.kt); anything else leaves the plain link to Google Play.
+  var match = /[?&]challenge=(\d{1,4}-[0-9a-z]{1,12}-[0-5]-(\d{1,6}))(?:$|[&#])/.exec(location.search);
+  if (match) {
+    var store = "https://play.google.com/store/apps/details?id=com.webianks.swingzy&referrer=" + encodeURIComponent("challenge=" + match[1]);
+    document.getElementById("meters").textContent = match[2] + " " + (w ? w[4] : "m");
+    // Android opens the game, or Google Play if it isn't installed. Play hands the challenge to the game after the install.
+    document.getElementById("play").href = /Android/i.test(navigator.userAgent)
+      ? "intent://challenge?challenge=" + match[1] + "#Intent;scheme=swingzy;package=com.webianks.swingzy;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
+      : store;
+  }
+</script>
+</body>
+</html>
